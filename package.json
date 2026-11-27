@@ -1,0 +1,320 @@
+{
+  "name": "zovo-swift-cocoapods-spm-viewer",
+  "displayName": "Swift SPM & CocoaPods Viewer",
+  "description": "Inspect Package.swift, Package.resolved, Podfile and Podfile.lock offline in VS Code: SPM & CocoaPods dependency graph, platform min-version targets and pin/HTTP hygiene audit.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/swift-cocoapods-spm-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/swift-cocoapods-spm-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/swift-cocoapods-spm-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "swift",
+    "spm",
+    "cocoapods",
+    "podfile",
+    "ios",
+    "macos",
+    "xcode",
+    "viewer"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-swiftview.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-swiftview.viewer",
+        "displayName": "Swift SPM & CocoaPods Viewer",
+        "selector": [
+          {
+            "filenamePattern": "Package.swift"
+          },
+          {
+            "filenamePattern": "Package.resolved"
+          },
+          {
+            "filenamePattern": "Podfile"
+          },
+          {
+            "filenamePattern": "Podfile.lock"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoSwiftview.openWith",
+        "title": "Open in Swift SPM & CocoaPods Viewer",
+        "category": "Swift SPM & CocoaPods Viewer",
+        "icon": "$(package)"
+      },
+      {
+        "command": "zovoSwiftview.openSample",
+        "title": "Open the Sample Swift Package",
+        "category": "Swift SPM & CocoaPods Viewer"
+      },
+      {
+        "command": "zovoSwiftview.openWalkthrough",
+        "title": "Get Started",
+        "category": "Swift SPM & CocoaPods Viewer"
+      },
+      {
+        "command": "zovoSwiftview.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Swift SPM & CocoaPods Viewer"
+      },
+      {
+        "command": "zovoSwiftview.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Swift SPM & CocoaPods Viewer"
+      },
+      {
+        "command": "zovoSwiftview.auditSwiftConfig",
+        "title": "Audit Swift SPM & CocoaPods (Pro, 1 free try)",
+        "category": "Swift SPM & CocoaPods Viewer"
+      },
+      {
+        "command": "zovoSwiftview.diffSwiftConfigs",
+        "title": "Compare two Swift manifests (Pro, 1 free try)",
+        "category": "Swift SPM & CocoaPods Viewer"
+      },
+      {
+        "command": "zovoSwiftview.exportSwiftInventory",
+        "title": "Export Swift dependency inventory (Pro, 1 free try)",
+        "category": "Swift SPM & CocoaPods Viewer"
+      },
+      {
+        "command": "zovoSwiftview.zovoPro.auditSwiftConfig",
+        "title": "Zovo Pro: Audit Swift SPM & CocoaPods"
+      },
+      {
+        "command": "zovoSwiftview.zovoPro.diffSwiftConfigs",
+        "title": "Zovo Pro: Compare two Swift manifests"
+      },
+      {
+        "command": "zovoSwiftview.zovoPro.exportSwiftInventory",
+        "title": "Zovo Pro: Export Swift dependency inventory"
+      },
+      {
+        "command": "zovoSwiftview.zovoTitle.auditSwiftConfig",
+        "title": "Zovo Pro: Audit Swift SPM & CocoaPods"
+      },
+      {
+        "command": "zovoSwiftview.zovoTitle.diffSwiftConfigs",
+        "title": "Zovo Pro: Compare two Swift manifests"
+      },
+      {
+        "command": "zovoSwiftview.zovoTitle.exportSwiftInventory",
+        "title": "Zovo Pro: Export Swift dependency inventory"
+      },
+      {
+        "command": "zovoSwiftview.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSwiftview.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSwiftview.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSwiftview.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSwiftview.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSwiftview.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSwiftview.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoSwiftview.zovoTitle.auditSwiftConfig",
+          "when": "activeCustomEditorId == 'zovo-swiftview.viewer' && config.zovoSwiftview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoSwiftview.zovoTitle.diffSwiftConfigs",
+          "when": "activeCustomEditorId == 'zovo-swiftview.viewer' && config.zovoSwiftview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoSwiftview.zovoTitle.exportSwiftInventory",
+          "when": "activeCustomEditorId == 'zovo-swiftview.viewer' && config.zovoSwiftview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoSwiftview.openWith",
+          "when": "resourceFilename =~ /^(Package\\.(swift|resolved)|Podfile(\\.lock)?)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoSwiftview.zovoPro.auditSwiftConfig",
+          "when": "resourceFilename =~ /^(Package\\.(swift|resolved)|Podfile(\\.lock)?)$/i && !explorerResourceIsFolder && config.zovoSwiftview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoSwiftview.zovoPro.diffSwiftConfigs",
+          "when": "resourceFilename =~ /^(Package\\.(swift|resolved)|Podfile(\\.lock)?)$/i && !explorerResourceIsFolder && config.zovoSwiftview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoSwiftview.zovoPro.exportSwiftInventory",
+          "when": "resourceFilename =~ /^(Package\\.(swift|resolved)|Podfile(\\.lock)?)$/i && !explorerResourceIsFolder && config.zovoSwiftview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoSwiftview.auditSwiftConfig",
+          "when": "config.zovoSwiftview.showProTools"
+        },
+        {
+          "command": "zovoSwiftview.diffSwiftConfigs",
+          "when": "config.zovoSwiftview.showProTools"
+        },
+        {
+          "command": "zovoSwiftview.exportSwiftInventory",
+          "when": "config.zovoSwiftview.showProTools"
+        },
+        {
+          "command": "zovoSwiftview.zovoPro.auditSwiftConfig",
+          "when": "false"
+        },
+        {
+          "command": "zovoSwiftview.zovoPro.diffSwiftConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoSwiftview.zovoPro.exportSwiftInventory",
+          "when": "false"
+        },
+        {
+          "command": "zovoSwiftview.zovoTitle.auditSwiftConfig",
+          "when": "false"
+        },
+        {
+          "command": "zovoSwiftview.zovoTitle.diffSwiftConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoSwiftview.zovoTitle.exportSwiftInventory",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Swift SPM & CocoaPods Viewer",
+      "properties": {
+        "zovoSwiftview.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Swift Package Manager and CocoaPods files up to this size open in Swift SPM & CocoaPods Viewer."
+        },
+        "zovoSwiftview.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed packages, pods, platform targets and hygiene checks shown on one page."
+        },
+        "zovoSwiftview.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (security audit, manifest diff and inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoSwiftview.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 Swift or CocoaPods files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoSwiftview.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.swiftview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoSwiftview.start",
+        "title": "Get started with Swift SPM & CocoaPods Viewer",
+        "description": "Inspect Package.swift, Package.resolved, Podfile and Podfile.lock offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a Swift Package or CocoaPods manifest",
+            "description": "Click any Package.swift, Package.resolved, Podfile or Podfile.lock file in the Explorer, or run Open in Swift SPM & CocoaPods Viewer.\n[Open the sample Swift Package](command:zovoSwiftview.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A Package.swift file open in the viewer showing SPM dependencies, platform targets and hygiene findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoSwiftview.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}

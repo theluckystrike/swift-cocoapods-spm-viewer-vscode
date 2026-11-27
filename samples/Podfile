@@ -1,0 +1,14 @@
+source 'https://cdn.cocoapods.org/'
+platform :ios, '15.0'
+use_frameworks!
+
+target 'AcmeApp' do
+  pod 'Alamofire', '~> 5.9'
+  pod 'Kingfisher', '~> 7.11'
+  pod 'SnapKit', '~> 5.7'
+
+  target 'AcmeAppTests' do
+    inherit! :search_paths
+    pod 'Quick', '~> 7.5'
+  end
+end
